@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\franc\\source\\repos\\GIK299_L2_Labbgrupp16\\GIK299_L2_Labbgrupp16.csproj",
+      "projectUniqueName": "C:\\Users\\franc\\Documents\\GitHub\\L2_LAB\\GIK299_L2_Labbgrupp16\\GIK299_L2_Labbgrupp16.csproj",
       "projectName": "GIK299_L2_Labbgrupp16",
-      "projectPath": "C:\\Users\\franc\\source\\repos\\GIK299_L2_Labbgrupp16\\GIK299_L2_Labbgrupp16.csproj",
+      "projectPath": "C:\\Users\\franc\\Documents\\GitHub\\L2_LAB\\GIK299_L2_Labbgrupp16\\GIK299_L2_Labbgrupp16.csproj",
       "packagesPath": "C:\\Users\\franc\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\franc\\source\\repos\\GIK299_L2_Labbgrupp16\\obj\\",
+      "outputPath": "C:\\Users\\franc\\Documents\\GitHub\\L2_LAB\\GIK299_L2_Labbgrupp16\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

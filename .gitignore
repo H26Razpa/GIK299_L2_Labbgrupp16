@@ -1,0 +1,13 @@
+# Build output - recreated by `dotnet build`
+bin/
+obj/
+
+# IDE settings - personal to each machine
+.idea/
+.vs/
+.vscode/
+*.user
+
+# Tool and OS files
+.github/modernize/
+.DS_Store

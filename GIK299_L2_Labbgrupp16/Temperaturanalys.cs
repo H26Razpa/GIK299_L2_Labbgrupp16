@@ -99,4 +99,39 @@ public class Temperaturanalys
             ? data[mitten]
             : ((double)data[mitten - 1] + data[mitten]) / 2;
     }
+
+    // 6. sortera dagarna efter stigande eller fallande temperatur.
+    // Sortera kopior, s[ originalarrayen inte p[verkas
+    public int[] SorteraDagar(bool stigande)
+    {
+        int[] kopia = (int[])grader.Clone();
+        int[] dagar = AllaDagar();
+
+        // Sorterar temp och dagnummer
+        Array.Sort(kopia, dagar);
+        if (!stigande)
+            Array.Reverse(dagar);
+        return dagar;
+    }
+    
+    // 7. Returnerar dagar med temperatur över angiven gräns.
+    public int[] DagarÖver(double gräns)
+    {
+        return Matcha(t => t > gräns);
+    }
+
+    //kontrollera dagnummer finns i maj 1-31
+    public bool ÄrGiltigDag(int dag)
+    {
+        return dag >= 1 && dag <= AntalDagar;
+    }
+    // 8. Hämtar temperaturen för en dag samt dagen före och efter.
+    // int? = "ett heltal eller inget värde": 1 maj har ingen dag före
+    // och 31 maj ingen dag efter, så då returneras null i stället för att krascha.
+    public (int? Före, int Idag, int? Efter) Daguppslag(int dag)       // #8
+    {
+        int? före = dag > 1 ? Temperatur(dag - 1) : null;
+        int? efter = dag < AntalDagar ? Temperatur(dag + 1) : null;
+        return (före, Temperatur(dag), efter);
+    }
 }

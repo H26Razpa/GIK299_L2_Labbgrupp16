@@ -1,4 +1,6 @@
-﻿namespace GIK299_L2_Labbgrupp16
+﻿using System;
+
+namespace GIK299_L2_Labbgrupp16
 {
     internal class Program
     {

@@ -74,4 +74,29 @@ public class Temperaturanalys
         // Returnerar alla dagar med samma extremvärde.
         return Matcha(t => t == extrem);
     }
+
+    // Sorterar en kopia för att behålla originalets datumordning.
+    private int[] SorteradeGrader()
+    {
+        int[] kopia = (int[])grader.Clone();
+        Array.Sort(kopia);
+        return kopia;
+    }
+
+// 5. Beräknar medianen av temperaturerna.
+    public double Median()
+    {
+        return MedianAv(SorteradeGrader(), 0, grader.Length);
+    }
+
+    // Hjälpmetod som hanterar både jämnt och udda antal värden.
+    private static double MedianAv(int[] data, int start, int längd)
+    {
+        int mitten = start + längd / 2;
+
+        // Udda antal: mittvärdet. Jämnt antal: medelvärdet av de två mittersta.
+        return längd % 2 == 1
+            ? data[mitten]
+            : ((double)data[mitten - 1] + data[mitten]) / 2;
+    }
 }

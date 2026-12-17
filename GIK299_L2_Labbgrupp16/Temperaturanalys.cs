@@ -100,7 +100,7 @@ public class Temperaturanalys
     }
 
     // 6. sortera dagarna efter stigande eller fallande temperatur.
-    // Sortera kopior, s[ originalarrayen inte p[verkas
+    // Sortera kopior, så originalarrayen inte påverkas
     public int[] SorteraDagar(bool stigande)
     {
         int[] kopia = (int[])grader.Clone();

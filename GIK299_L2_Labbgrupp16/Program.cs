@@ -95,6 +95,30 @@ namespace GIK299_L2_Labbgrupp16
                         Console.WriteLine($"Dagen efter: {efter}");
                         break;
 
+                    // User story 9: vanligast förekommande temperatur(er).
+                    case "9":
+                        var typ = maj.Typvärden();
+                        if (typ.Värden.Length == 0)
+                        {
+                            Console.WriteLine("Ingen temperatur förekommer mer än en gång.");
+                        }
+                        else
+                        {
+                            Console.WriteLine($"Vanligaste temperatur(er), {typ.Frekvens} gånger var:");
+                            foreach (int t in typ.Värden)
+                            {
+                                Console.WriteLine($"  {t} °C");
+                            }
+                        }
+                        break;
+
+                    default:
+                        Console.WriteLine("Ogiltigt menyval");
+                        break;
+                }
+            }
+        }
+
                     default:
                         Console.WriteLine("Ogiltigt menyval");
                         break;

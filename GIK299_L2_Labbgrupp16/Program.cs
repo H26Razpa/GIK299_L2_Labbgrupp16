@@ -119,13 +119,6 @@ namespace GIK299_L2_Labbgrupp16
             }
         }
 
-                    default:
-                        Console.WriteLine("Ogiltigt menyval");
-                        break;
-                }
-            }
-        }
-
         // Hjälpmetod som skriver ut en lista med dagar och deras temperatur.
         static void Visa(Temperaturanalys maj, int[] dagar)
         {

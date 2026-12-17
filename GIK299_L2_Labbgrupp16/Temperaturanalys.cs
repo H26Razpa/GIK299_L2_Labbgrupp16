@@ -1,5 +1,4 @@
 using System;
-using System.Collections;
 
 namespace GIK299_L2_Labbgrupp16;
 
@@ -7,7 +6,7 @@ public class Temperaturanalys
 {
     // Maj har 31 dagar och temperaturerna lagras i en privat array.
     public const int AntalDagar = 31;
-    public int[] grader;
+    private readonly int[] grader;
 
     //konstruktor som validerar och kopierar temperaturdatan.
     public Temperaturanalys(int[] data)
@@ -133,5 +132,43 @@ public class Temperaturanalys
         int? före = dag > 1 ? Temperatur(dag - 1) : null;
         int? efter = dag < AntalDagar ? Temperatur(dag + 1) : null;
         return (före, Temperatur(dag), efter);
+    }
+        
+    // 9. Returnerar de vanligaste temperaturerna och hur många gånger de förekommer.
+    // Sorterar en kopia så att lika värden hamnar bredvid varandra, och räknar sedan
+    // hur långa "grupperna" av samma temperatur är.
+    public (int[] Värden, int Frekvens) Typvärden()
+    {
+        int[] sorterat = SorteradeGrader();
+        int[] vanligaste = new int[AntalDagar];
+
+        int flest = 1;
+        int antal = 0;
+
+        for (int i = 0; i < sorterat.Length;)
+        {
+            int start = i;
+            int värde = sorterat[i];
+
+            // Räknar hur många gånger samma temperatur förekommer i rad.
+            while (i < sorterat.Length && sorterat[i] == värde)
+                i++;
+
+            int frekvens = i - start;
+
+            // Ny högsta frekvens: nollställ tidigare träffar.
+            if (frekvens > flest)
+            {
+                flest = frekvens;
+                antal = 0;
+            }
+
+            // Sparar alla temperaturer som delar den högsta frekvensen.
+            if (frekvens == flest && flest > 1)
+                vanligaste[antal++] = värde;
+        }
+
+        Array.Resize(ref vanligaste, antal);
+        return (vanligaste, flest);
     }
 }

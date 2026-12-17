@@ -25,7 +25,7 @@ namespace GIK299_L2_Labbgrupp16
                 Console.WriteLine("1 Alla dagar | 2 Medel | 3 Varmast");
                 Console.WriteLine("4 Kallast | 5 Median | 6 Sortera");
                 Console.WriteLine("7 Filtrera | 8 Daguppslag | 9 Typvärde");
-                Console.WriteLine("10 IQR | 0 Avsluta ");
+                Console.WriteLine("0 Avsluta ");
                 Console.Write("Välj: ");
 
                 string val = Console.ReadLine();

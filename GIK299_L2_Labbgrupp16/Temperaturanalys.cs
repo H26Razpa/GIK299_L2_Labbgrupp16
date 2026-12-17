@@ -16,9 +16,13 @@ public class Temperaturanalys
         grader = (int[])data.Clone();
     }
 
-    //hämtar temperaturen för en specifik dag.
-    public int Temperatur(int dag)
+    // Hämtar temperaturen för en specifik dag (1–31).
+    // Klassen kontrollerar själv dagen så att den inte kan krascha med fel index.
+    public int HämtaTemperatur(int dag)
     {
+        if (!ÄrGiltigDag(dag))
+            throw new ArgumentOutOfRangeException(nameof(dag), "Dagen måste vara 1–31.");
+
         return grader[dag - 1]; // Arrayindex börjar på 0.
     }
 
@@ -42,13 +46,13 @@ public class Temperaturanalys
 
 
     // 1. Returnerar samtliga dagnummer.
-    public int[] AllaDagar()
+    public int[] HämtaAllaDagar()
     {
         return Matcha(_ => true);
     }
 
     // 2. Beräknar medeltemperaturen. 
-    public double Medel()
+    public double BeräknaMedel()
     {
         double summa = 0;
 
@@ -60,7 +64,7 @@ public class Temperaturanalys
 
     // 3–4. Hittar varmaste eller kallaste dagar.
     // true = varmast, false = kallast.
-    public int[] Extremdagar(bool varmast)
+    public int[] HittaExtremdagar(bool varmast)
     {
         int extrem = grader[0];
 
@@ -75,28 +79,28 @@ public class Temperaturanalys
     }
 
     // Sorterar en kopia för att behålla originalets datumordning.
-    private int[] SorteradeGrader()
+    private int[] SorteraGrader()
     {
         int[] kopia = (int[])grader.Clone();
         Array.Sort(kopia);
         return kopia;
     }
 
-// 5. Beräknar medianen av temperaturerna.
-    public double Median()
+    // 5. Beräknar medianen av temperaturerna.
+    public double BeräknaMedian()
     {
-        return MedianAv(SorteradeGrader(), 0, grader.Length);
+        return BeräknaMedianAv(SorteraGrader());
     }
 
     // Hjälpmetod som hanterar både jämnt och udda antal värden.
-    private static double MedianAv(int[] data, int start, int längd)
+    private static double BeräknaMedianAv(int[] sorterat)
     {
-        int mitten = start + längd / 2;
+        int mitten = sorterat.Length / 2;
 
         // Udda antal: mittvärdet. Jämnt antal: medelvärdet av de två mittersta.
-        return längd % 2 == 1
-            ? data[mitten]
-            : ((double)data[mitten - 1] + data[mitten]) / 2;
+        return sorterat.Length % 2 == 1
+            ? sorterat[mitten]
+            : ((double)sorterat[mitten - 1] + sorterat[mitten]) / 2;
     }
 
     // 6. sortera dagarna efter stigande eller fallande temperatur.
@@ -104,7 +108,7 @@ public class Temperaturanalys
     public int[] SorteraDagar(bool stigande)
     {
         int[] kopia = (int[])grader.Clone();
-        int[] dagar = AllaDagar();
+        int[] dagar = HämtaAllaDagar();
 
         // Sorterar temp och dagnummer
         Array.Sort(kopia, dagar);
@@ -114,7 +118,7 @@ public class Temperaturanalys
     }
     
     // 7. Returnerar dagar med temperatur över angiven gräns.
-    public int[] DagarÖver(double gräns)
+    public int[] FiltreraDagarÖver(double gräns)
     {
         return Matcha(t => t > gräns);
     }
@@ -127,19 +131,19 @@ public class Temperaturanalys
     // 8. Hämtar temperaturen för en dag samt dagen före och efter.
     // int? = "ett heltal eller inget värde": 1 maj har ingen dag före
     // och 31 maj ingen dag efter, så då returneras null i stället för att krascha.
-    public (int? Före, int Idag, int? Efter) Daguppslag(int dag)       // #8
+    public (int? Före, int Idag, int? Efter) SlåUppDag(int dag)
     {
-        int? före = dag > 1 ? Temperatur(dag - 1) : null;
-        int? efter = dag < AntalDagar ? Temperatur(dag + 1) : null;
-        return (före, Temperatur(dag), efter);
+        int? före = dag > 1 ? HämtaTemperatur(dag - 1) : null;
+        int? efter = dag < AntalDagar ? HämtaTemperatur(dag + 1) : null;
+        return (före, HämtaTemperatur(dag), efter);
     }
         
     // 9. Returnerar de vanligaste temperaturerna och hur många gånger de förekommer.
     // Sorterar en kopia så att lika värden hamnar bredvid varandra, och räknar sedan
     // hur långa "grupperna" av samma temperatur är.
-    public (int[] Värden, int Frekvens) Typvärden()
+    public (int[] Värden, int Frekvens) HittaTypvärden()
     {
-        int[] sorterat = SorteradeGrader();
+        int[] sorterat = SorteraGrader();
         int[] vanligaste = new int[AntalDagar];
 
         int flest = 1;

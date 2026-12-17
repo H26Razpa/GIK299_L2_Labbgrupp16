@@ -18,15 +18,13 @@ inte längre bara index + 1.
 ## Om Disa vill lägga till dagar i efterhand
 En array har en fast storlek och kan inte växa. För att lägga till en dag
 måste man skapa en ny, större array och kopiera över alla gamla värden.
-Vi märkte detta själva: i Matcha och Typvärden skapar vi först en array med
+Vi märkte detta själva: i Matcha och HittaTypvärden skapar vi först en array med
 31 platser och använder sedan Array.Resize för att få rätt storlek, och
 Array.Resize skapar i praktiken en ny array och kopierar. Om dagar läggs
 till ofta blir det mycket onödig kopiering.
 
 ## Begränsningar vi märkte i vår kod
 - AntalDagar är en konstant (31), så programmet är byggt för just maj.
-- I IQR-beräkningen använder vi index 7 och 23 för kvartilerna, vilket bara
-  stämmer när det finns exakt 31 värden.
 - Dagnumret räknas ut som index + 1, vilket bara fungerar för en månad.
 
 ## Vad vi skulle vilja ha istället
